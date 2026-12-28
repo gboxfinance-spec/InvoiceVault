@@ -1,0 +1,29 @@
+
+name: Build InvoiceVault for Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pyinstaller
+
+      - name: Build EXE
+        run: pyinstaller --noconfirm --clean --windowed --name InvoiceVault --collect-all PySide6 invoicevault.py
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: InvoiceVault-Windows
+          path: dist/InvoiceVault/
