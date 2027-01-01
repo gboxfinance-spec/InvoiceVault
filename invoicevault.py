@@ -1,4 +1,3 @@
-import os
 import sys
 from pathlib import Path
 
@@ -64,7 +63,6 @@ def main() -> int:
 
     view = QWebEngineView()
     view.setStyleSheet("background: white;")
-    view.setAttribute
     page = QWebEnginePage(profile, view)
     page.setBackgroundColor(QColor("#ffffff"))
     view.setPage(page)
