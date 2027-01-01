@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import QStandardPaths, QUrl
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox
 from PySide6.QtWebEngineCore import QWebEngineProfile, QWebEnginePage
 from PySide6.QtWebEngineWidgets import QWebEngineView
@@ -12,10 +13,26 @@ REGISTER_FILE = "GreenBox_InvoiceRegister_Typeahead_Filters.html"
 
 
 def resource_path(filename: str) -> Path:
-    # The workflow packages the HTML beside the executable.
-    if getattr(sys, "frozen", False):
-        return Path(sys.executable).resolve().parent / filename
-    return Path(__file__).resolve().parent / filename
+    """Find bundled data in both PyInstaller 6 and older layouts."""
+    candidates = []
+    bundle_dir = getattr(sys, "_MEIPASS", None)
+    if bundle_dir:
+        candidates.append(Path(bundle_dir) / filename)
+
+    exe_dir = Path(sys.executable).resolve().parent
+    candidates.extend([
+        exe_dir / filename,
+        exe_dir / "_internal" / filename,
+        Path(__file__).resolve().parent / filename,
+    ])
+
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    searched = "\n".join(str(p) for p in candidates)
+    raise FileNotFoundError(
+        f"Could not locate {filename}. Searched:\n{searched}"
+    )
 
 
 def main() -> int:
@@ -23,18 +40,12 @@ def main() -> int:
     app.setApplicationName(APP_NAME)
     app.setOrganizationName("Green Box International")
 
-    html_path = resource_path(REGISTER_FILE)
-    if not html_path.is_file():
-        QMessageBox.critical(
-            None,
-            "Invoice Register not found",
-            f"Could not find the register interface:\n{html_path}\n\n"
-            "Please reinstall or extract the complete InvoiceVault folder."
-        )
+    try:
+        html_path = resource_path(REGISTER_FILE)
+    except FileNotFoundError as exc:
+        QMessageBox.critical(None, "Invoice Register file missing", str(exc))
         return 1
 
-    # Keep the embedded browser's local storage in the user's AppData folder,
-    # not beside the EXE, so ordinary application updates do not overwrite it.
     data_dir = Path(QStandardPaths.writableLocation(
         QStandardPaths.StandardLocation.AppDataLocation
     ))
@@ -52,16 +63,29 @@ def main() -> int:
     )
 
     view = QWebEngineView()
+    view.setStyleSheet("background: white;")
+    view.setAttribute
     page = QWebEnginePage(profile, view)
+    page.setBackgroundColor(QColor("#ffffff"))
     view.setPage(page)
 
     window = QMainWindow()
     window.setWindowTitle("GREEN BOX INTERNATIONAL | Invoice Register")
     window.resize(1500, 900)
     window.setCentralWidget(view)
+
+    def load_finished(ok: bool) -> None:
+        if not ok:
+            QMessageBox.critical(
+                window,
+                "Invoice Register could not load",
+                "The HTML register file was found, but the embedded browser "
+                "could not load it. Please send this error screenshot to support."
+            )
+
+    view.loadFinished.connect(load_finished)
     view.load(QUrl.fromLocalFile(str(html_path)))
     window.show()
-
     return app.exec()
 
 
