@@ -1,0 +1,140 @@
+<!doctype html><html><head><meta charset="utf-8"><title>InvoiceVault Sample</title>
+<style>
+body{margin:0;background:#f3f6fb;font:11pt Calibri,Arial,sans-serif;color:#1c2a3a}header{background:#8cc63f;color:#17365d;padding:16px 28px;font-size:24px;font-weight:bold;display:flex;align-items:center;gap:16px;border-bottom:5px solid #16864b}header img{width:62px;height:62px;object-fit:contain;background:white;border-radius:8px;padding:3px}header small{color:#17365d}main{padding:10px}.cards{display:none!important;gap:12px;margin-bottom:16px}.card,.panel{background:white;border:1px solid #dbe3ef;border-radius:4px;padding:5px;box-shadow:none}.card{flex:1}.card small{color:#64748b}.card b{display:block;font-size:22px;margin-top:8px;color:#17365d}.toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:14px;border-bottom:1px solid #ddd}button{background:#16864b;color:white;border:0;border-radius:6px;padding:10px 13px;cursor:pointer;font-weight:bold}.secondary{background:#eaf0f8;color:#17365d}.card b{color:#16864b}.search{padding:10px;border:1px solid #ccd5e2;border-radius:6px;flex:1;min-width:200px}.tablewrap{overflow:auto;max-height:60vh}table{border-collapse:collapse;min-width:2100px;width:100%}th{background:#8cc63f;color:#17365d;position:sticky;top:0;padding:10px;text-align:left}td{background:white;border:1px solid #c7d2df;padding:2px;font:11pt Calibri,Arial,sans-serif}tr:nth-child(even) td{background:#f8fbff}td input{width:100%;min-width:0;border:1px solid transparent;background:transparent;padding:6px;box-sizing:border-box} .celltext{display:block;width:100%;min-width:0;box-sizing:border-box;padding:2px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.1;min-height:18px;outline:none;font:11pt Calibri,Arial,sans-serif} .celltext[contenteditable=true]:focus{outline:1px solid #3577e8;background:#fff}td input:focus{border-color:#3577e8;background:white}.blank td{background:#eee!important}.note{padding:12px;color:#64748b;font-size:12px}.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center}.box{background:white;padding:22px;border-radius:10px;width:350px}.box input{width:100%;padding:10px;box-sizing:border-box;margin:10px 0}@media print{header,.cards,.toolbar,.note,#filterrow{display:none}main{padding:0}table{min-width:0;font-size:7pt}td input{min-width:0;font-size:7pt}th{position:static}}
+
+th{position:relative;resize:horizontal;overflow:auto;min-width:65px;max-width:500px} #th th{resize:none!important;overflow:visible!important;min-width:65px;max-width:none!important;position:relative!important} #tb tr td{border:1px solid #c7d2df} #totals td{background:#e8f3df!important;border:1px solid #8bb66a;font-weight:bold;padding:7px 5px;position:sticky;bottom:0;z-index:2} #totals td.amount-total{text-align:right;white-space:nowrap}\n#th th{cursor:col-resize}#filterrow td{border:1px solid #c7d2df;background:#eef3f8}\n#tb tr td:nth-child(1),#th th:nth-child(1){width:24px!important;min-width:18px!important;max-width:40px!important;padding:2px!important} #tb tr td:nth-child(1) input{min-width:0!important;width:100%!important;padding:1px!important;font-size:11px!important}
+#tb tr td:nth-child(2),#th th:nth-child(2){width:105px;min-width:105px}
+#tb tr td:nth-child(3),#th th:nth-child(3){width:125px;min-width:125px}
+#tb tr td:nth-child(4),#th th:nth-child(4){width:85px;min-width:85px}
+#tb tr td:nth-child(5),#th th:nth-child(5){width:260px;min-width:260px}
+#tb tr td:nth-child(6),#th th:nth-child(6){width:115px;min-width:115px}
+#tb tr td:nth-child(7),#th th:nth-child(7){width:110px;min-width:110px}
+#tb tr td:nth-child(5),#tb tr td:nth-child(5) input{min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word} #tb td{height:auto;vertical-align:top}
+@media print{
+ @page{size:A3 landscape;margin:6mm}
+ body{background:white}
+ header,.cards,.toolbar,.note{display:none!important}
+ main{padding:0!important;margin:0!important;max-width:none!important}
+ .panel{border:0;box-shadow:none;padding:0}
+ .tablewrap{overflow:visible!important;max-height:none!important}
+ table{min-width:0!important;width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;font:8pt Calibri,Arial,sans-serif!important}
+ th,td{padding:2px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+ th{position:static!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ td input{min-width:0!important;width:100%!important;border:0!important;padding:0!important;font:8pt Calibri,Arial,sans-serif!important} .celltext{min-width:0!important;width:100%!important;padding:0!important;font:8pt Calibri,Arial,sans-serif!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+ #th th{cursor:col-resize}#filterrow td{border:1px solid #c7d2df;background:#eef3f8}\n#tb tr td:nth-child(1),#th th:nth-child(1){width:3%!important}
+ #tb tr td:nth-child(5),#th th:nth-child(5){width:12%!important}
+}
+</style></head><body><header><img alt="Green Box logo" src="data:image/webp;base64,UklGRnoHAABXRUJQVlA4WAoAAAAgAAAAjwAAjAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggjAUAANAhAJ0BKpAAjQA+bSyRRaQioZjt3FRABsSyAGrYSeQj7vzga4/a/xHzdCOuxadD5hn6G/pd/fe0z5gPOF9PH/i9Orqmd5p/bfCTOzr/WSK9EF/j/6TcH4VXk6fz+kP078FzFoH2nqs0ShmNFNaSIWntssMkomeGJ37mQXpUxbkx6WUtZ9Zbt4MxPydhk/+T5XpQ6j3U0WxeMnZFqAOws+s6ugCypqSp+RMwUvHBOTvZR6Vx3lIkaVoBcHZSo/b9vid7cu8XHBRsk/iwuWRhSisS00uI16GKqms++vfJXtd74f1hHxfW2PWXi/PTYozUUZZHGILmNiVi015cOA6IexfGkYKHFmCDurVLXy4VKMoSBxKXOr5gAAD+/SyD8GgAAzqtTQqRXxu6AWE5RilVITqZ3tE5bSy9pQ4oVeTuYX5OaTA7ODLJ1oX8zKo1F950P4fz5zQuEimc6tT/H8ag9FDKR116q8N9Zgy7H8MFs95HsZIluM2kEBBOmdjaW/tfSDrWy2XexGlAOaEuX3QbF3o3XZDzzZvoZPBaRRJX1f1t8Q8HIyuhRan87+7W7X9Z74aNQzUTpocrqGNOyBaxQm0tDMuEOIMJAWQXQm98AoQC67r0BU/ZmcbTPzB1Uq/ymHphPRUANN0OscAAty08htoxjTk+HrFgGLr142zhWdnTPlXCeLfxdyHw7aW8mZITFdB4p3yQSAJXnngUdMDu2x/VPpIiZuQ8iEeRnmCvA8eJC4JONy5grc9NICHRyaIva/4LfHAaQ0+PQ6WtC4TCBI67S7DmkUukCQiaLcfIw0fRX2bmsg+9uW5XAQnTsC1IqdhWGN8wwmwNvaG5kTObk/Qvmr0/QOm7xG717aohSmOT7kSCwOXnwSdGkh/of/XduoFh4rJ3f8EZovCdr9ieEntikw4WzGRJDuLz1G1NiG7UzAfKyu1nVvrJkDZ0MC1FlwA4VywJHf+MxWUU1M8S8zpr4NU/0penxtrzR1RbOtyAhujXe1jSkDD5vDPnw7pULX4UJqLp+aynJ3tQ0ZdrXyRhOufI9B50hDcsn/rnXYbwNK/ReBFKR5v2lMuYLFkbzQCRrwh2t+jrQNmrFLzJAtQtm2rpeNRiPlGGpW4mvweiaoilBkINHxJQJZLn3rfzlogvheM6DTj+epv4PtNMyIibbIOCBeFAq6zQF3Gte2+KYyY3nTn+rENnljJ7Dkq03Bfu10siTj3BTUbD7mfkgsUCtQAvqo5CERIkdSIQOb+hu8GYbk5Ix7Sjl3sJ5sqzquM/NZDNgTI0GKl2PlC5wdngTQUavM2oov0FtyvnV8zPDtTr5t0sRl5iyFKMduAYkDlSmB5Kn/TDqwCWYEDbbOCoOCaGQNBjTYtfxJb/c0KZbf0D9WBKSx0XAqt9MyoCPnh+N7FlEF1iDkms9b1JFNnhV28wuNSAHX0uevHUooahfED9KKz4qJdVyVOs+yOOk9ftJqCI3hWx+iHkJn4jHFfoFNUQeA2ptlp0jUDFXiMhdlXoRASOp2/bHmaYtbETwARayYUshSwhFAw8p2oBEq/lCb0g7FxNI0lRS3zLEfOuIWevZuexjjbwz/MA2MuQbrEO65TqwgdZCWaNvMkyw6kvbIFh/FjonK4ZSPFXqAMzsD309KZkujG/JwCiZvPaYe+mYS9ruIPVMiQVdg89K/7H0Q5lYh2mMZf9chROQG92F49iS6AwgQ0xEJpqRECVUBPsSAzyTpBGkqhkei9T6drenren27PuraXuD1BOTH8bb/+AFeXlyWlCHCJF3+N+6Hl0B9xumh9T1wwAS7Ipp3fu86ZoB9DMaxk+rhZfSGZ5wCZLqGIi9Bf6qP86dDA+Lt4ZDBsYCc5Qwoa3qtT2VVj9lEVAAAMCAAAAAAA="><div>GREEN BOX INTERNATIONAL </div></header><main>
+<div class="cards"><div class="card"><small>Registered Jobs</small><b id="count">2</b></div><div class="card"><small>Total Invoice Value</small><b id="sum">PKR 70,650</b></div><div class="card"><small>Missing Serial Jobs</small><b id="missing">1</b></div><div class="card"><small>Aging Basis</small><b>Invoice Date</b></div></div>
+<div class="panel"><div class="toolbar"><button onclick="document.getElementById('files').click()">📂 Scan Invoice Folder</button><input hidden id="files" type="file" webkitdirectory multiple accept=".pdf" onchange="scan(this.files)"><button class="secondary" onclick="addcol()">＋ Add Vendor Column</button><button onclick="save()">💾 Save Manual Edits</button><button class="secondary" onclick="excel()">⇩ Export Excel (.xls)</button><button class="secondary" onclick="window.print()">▤ Export PDF / Print</button><input class="search" id="q" placeholder="Search Job No., customer, invoice…" oninput="draw()"></div><div class="note">Edit any cell directly. Drag header column edges to resize widths. Job No. is the unique key. Missing serials stay blank. Amount rule: “Total Amount” and “Received” accept whole-number amounts only (no decimals) and show comma separators; once the same amount is marked in “Received”, it is cleared from “Total Amount” to avoid double-counting. Existing Job No. data is not auto-overwritten. Sample preview: folder scanning currently only selects PDFs; real PDF parsing will be added and tested next.</div><div class="tablewrap"><table><colgroup id="cols"></colgroup><thead><tr id="th"></tr><tr id="filterrow"></tr></thead><tbody id="tb"></tbody><tfoot id="totals"></tfoot></table></div><div class="note">Landscape register • Local browser sample • Save stores edits in this browser</div></div></main>
+<div class="modal" id="modal"><div class="box"><h3>Add Vendor Detail Column</h3><input id="new" placeholder="New column heading"><button onclick="confirmcol()">Add Column</button> <button class="secondary" onclick="modal.style.display='none'">Cancel</button></div></div>
+<script>
+let fields=["S#","Shipment Date","Job No. (Barcode)","GBPL No.","Messers / Customer Name","Total Amount","Received","Invoice Date","Invoice No.","AGING","MAWB / MBL No.","HAWB / HBL No.","Product / Service","Origin","Destination","Wt","CBM","Pcs"];
+let columnFilters={};
+function formatAmount(v){let raw=String(v??"").trim().replace(/,/g,"");if(!raw)return "";let n=Number(raw);if(!Number.isFinite(n))return String(v).trim();return Math.round(n).toLocaleString("en-US",{maximumFractionDigits:0});}
+let rows=[{"S#":"1","Shipment Date":"18/09/2026","Job No. (Barcode)":"00883","GBPL No.":"3352","Messers / Customer Name":"PERWAIZ TRADING CORPORATION PVT LTD","Total Amount":"","Invoice Date":"30/09/2026","Invoice No.":"00834","MAWB / MBL No.":"SX0926031","HAWB / HBL No.":"00883","Product / Service":"IMPORT/COURIER MODE","Origin":"CHINA","Destination":"PAKISTAN","Wt":"3.50","CBM":"0.00","Pcs":"1.00","Length":"28.00","Width":"19.00","Height":"10.00","Vol. wt":"1.06","Received":"23,550"},{"S#":"","Job No. (Barcode)":"00884","Received":""},{"S#":"2","Job No. (Barcode)":"00885","Messers / Customer Name":"Example Customer 2","Total Amount":"25,000","Invoice Date":"25/10/2026","Invoice No.":"00835","Origin":"CHINA","Destination":"PAKISTAN","Received":""},{"Job No. (Barcode)":"00886","Received":""},{"Job No. (Barcode)":"00887","Received":""},{"Job No. (Barcode)":"00888","Received":""},{"Job No. (Barcode)":"00889","Received":""},{"Job No. (Barcode)":"00890","Received":""},{"Job No. (Barcode)":"00891","Received":""},{"Job No. (Barcode)":"00892","Received":""},{"Job No. (Barcode)":"00893","Received":""},{"Job No. (Barcode)":"00894","Received":""},{"Job No. (Barcode)":"00895","Received":""},{"Job No. (Barcode)":"00896","Received":""},{"Job No. (Barcode)":"00897","Received":""},{"Job No. (Barcode)":"00898","Received":""},{"Job No. (Barcode)":"00899","Received":""},{"Job No. (Barcode)":"00900","Received":""},{"Job No. (Barcode)":"00901","Received":""},{"Job No. (Barcode)":"00902","Received":""},{"Job No. (Barcode)":"00903","Received":""},{"Job No. (Barcode)":"00904","Received":""},{"Job No. (Barcode)":"00905","Received":""},{"Job No. (Barcode)":"00906","Received":""},{"Job No. (Barcode)":"00907","Received":""},{"Job No. (Barcode)":"00908","Received":""},{"Job No. (Barcode)":"00909","Received":""},{"Job No. (Barcode)":"00910","Received":""},{"Job No. (Barcode)":"00911","Received":""},{"Job No. (Barcode)":"00912","Received":""},{"Job No. (Barcode)":"00913","Received":""},{"Job No. (Barcode)":"00914","Received":""},{"Job No. (Barcode)":"00915","Received":""},{"Job No. (Barcode)":"00916","Received":""},{"Job No. (Barcode)":"00917","Received":""},{"Job No. (Barcode)":"00918","Received":""},{"Job No. (Barcode)":"00919","Received":""},{"Job No. (Barcode)":"00920","Received":""},{"Job No. (Barcode)":"00921","Received":""},{"Job No. (Barcode)":"00922","Received":""},{"Job No. (Barcode)":"00923","Received":""},{"Job No. (Barcode)":"00924","Received":""},{"Job No. (Barcode)":"00925","Received":""},{"Job No. (Barcode)":"00926","Received":""},{"Job No. (Barcode)":"00927","Received":""},{"Job No. (Barcode)":"00928","Received":""},{"Job No. (Barcode)":"00929","Received":""},{"Job No. (Barcode)":"00930","Received":""}];
+function age(d){let m=(d||"").match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?Math.max(0,Math.floor((new Date()-new Date(+m[3],+m[2]-1,+m[1]))/86400000)):""}
+function safe(x){return String(x||"").replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;")}
+let widths=JSON.parse(localStorage.getItem("iv_colwidths")||"{}");
+function setupCols(){cols.innerHTML=fields.map((f,i)=>{let w=i===0?24:(widths[f]||130);return `<col data-field="${safe(f)}" style="width:${w}px;min-width:${i===0?18:w}px">`}).join("");}
+function attachDrag(){document.querySelectorAll("#th th").forEach((th,i)=>{th.style.position="relative";th.style.resize="none";th.style.overflow="visible";let grip=document.createElement("div");grip.style.cssText="position:absolute;right:-5px;top:0;height:100%;width:12px;background:#ffffff66;border-right:3px solid #fff;cursor:col-resize;z-index:20;touch-action:none";grip.title="Mouse se drag karke column width badlein";grip.onpointerdown=e=>{e.preventDefault();e.stopPropagation();grip.setPointerCapture(e.pointerId);let x=e.clientX,w=th.getBoundingClientRect().width;function move(ev){let nw=Math.max(i===0?18:55,Math.min(650,w+ev.clientX-x));widths[fields[i]]=nw;cols.children[i].style.width=nw+"px";cols.children[i].style.minWidth=nw+"px";cols.children[i].style.maxWidth=nw+"px";th.style.width=nw+"px";th.style.minWidth=nw+"px";th.style.maxWidth=nw+"px";document.querySelector("table").style.width=[...cols.children].reduce((s,c)=>s+(parseFloat(c.style.width)||130),0)+"px";document.querySelectorAll("#tb tr").forEach(tr=>{if(tr.children[i]){tr.children[i].style.width=nw+"px";tr.children[i].style.minWidth=nw+"px";tr.children[i].style.maxWidth=nw+"px"}})}function up(){grip.removeEventListener("pointermove",move);grip.removeEventListener("pointerup",up);localStorage.setItem("iv_colwidths",JSON.stringify(widths))}grip.addEventListener("pointermove",move);grip.addEventListener("pointerup",up)};th.appendChild(grip)})}
+function draw(){
+ rows.sort((a,b)=>+(a["Job No. (Barcode)"]||0)-+(b["Job No. (Barcode)"]||0));
+ rows.forEach(r=>["Total Amount","Received"].forEach(f=>{if(r[f]!==undefined)r[f]=formatAmount(r[f])}));
+ let term=q.value.toLowerCase();
+ setupCols();
+ document.querySelector("table").style.width=[...cols.children].reduce((s,c)=>s+(parseFloat(c.style.width)||130),0)+"px";
+ th.innerHTML=fields.map(f=>"<th>"+safe(f)+"</th>").join("");
+ filterrow.innerHTML=fields.map((f,i)=>{
+  const vals=[...new Set(rows.map(r=>String(r[f]??"").trim()).filter(v=>v!==""))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"}));
+  const selected=columnFilters[f]||"";
+  const listId="filter-options-"+i;
+  const options=['<option value="(Blank)">',...vals.map(v=>`<option value="${safe(v)}">`)].join("");
+  const display=selected==="__BLANK__"?"(Blank)":selected;
+  return `<td><input class="colfilter" data-col="${i}" list="${listId}" autocomplete="off" placeholder="Type to filter…" value="${safe(display)}" title="Type and select a value for ${safe(f)}" style="min-width:65px;width:100%;padding:4px 5px;border:1px solid #aebdca;border-radius:4px;background:#fff;font:11px Calibri,Arial"><datalist id="${listId}"><option value="">All</option>${options}</datalist></td>`;
+ }).join("");
+ tb.innerHTML="";
+ let visibleRows=[];
+ rows.forEach((r,i)=>{
+  r["S#"]=String(i+1);r.AGING=age(r["Invoice Date"]);
+  let matchesGlobal=!term||fields.map(f=>r[f]||"").join(" ").toLowerCase().includes(term);
+  let matchesCols=fields.every(f=>{
+   const selected=columnFilters[f]||"";
+   if(!selected)return true;
+   if(selected==="__BLANK__")return !String(r[f]??"").trim();
+   return String(r[f]??"").trim().toLowerCase()===selected.trim().toLowerCase();
+  });
+  if(!matchesGlobal||!matchesCols)return;
+  visibleRows.push(r);
+  let tr=document.createElement("tr");
+  if(!r["Messers / Customer Name"])tr.className="blank";
+  tr.innerHTML=fields.map(f=>`<td><div class="celltext" data-i="${i}" data-f="${safe(f)}" ${["S#","AGING"].includes(f)?'contenteditable="false"':'contenteditable="true"'}>${safe(r[f]||"")}</div></td>`).join("");
+  tb.appendChild(tr);
+ });
+ const totalFor=f=>visibleRows.reduce((s,r)=>s+(Number(String(r[f]||"").replace(/,/g,""))||0),0);
+ const amountTotal=totalFor("Total Amount"), receivedTotal=totalFor("Received");
+ const fmt=n=>Math.round(n).toLocaleString("en-US");
+ const totalCells=fields.map(f=>{
+  if(f==="Messers / Customer Name")return '<td><strong>GRAND TOTAL (Filtered Rows)</strong></td>';
+  if(f==="Total Amount")return `<td class="amount-total">${fmt(amountTotal)}</td>`;
+  if(f==="Received")return `<td class="amount-total">${fmt(receivedTotal)}</td>`;
+  return "<td></td>";
+ }).join("");
+ totals.innerHTML=`<tr>${totalCells}</tr>`;
+ document.querySelectorAll(".celltext[contenteditable=true]").forEach(x=>{
+  x.oninput=()=>{
+   let r=rows[+x.dataset.i],f=x.dataset.f,v=x.innerText.trim();r[f]=v;
+   if(f==="Received"&&v){
+    let rec=String(r["Total Amount"]||"").trim();
+    if(rec&&rec.replaceAll(",","")===v.replaceAll(",","")){
+     r["Total Amount"]="";
+     let amountCell=document.querySelector('.celltext[data-i="'+x.dataset.i+'"][data-f="Total Amount"]');
+     if(amountCell)amountCell.innerText="";
+    }
+   }
+  };
+  if(["Total Amount","Received"].includes(x.dataset.f)){
+   x.inputMode="numeric";
+   x.onblur=()=>{let r=rows[+x.dataset.i],f=x.dataset.f;r[f]=formatAmount(x.innerText);x.innerText=r[f];draw()};
+  }
+ });
+ attachDrag();
+ document.querySelectorAll(".colfilter").forEach(x=>{
+  const apply=()=>{
+   const value=x.value.trim();
+   columnFilters[fields[+x.dataset.col]]=value==="(Blank)"?"__BLANK__":value;
+   draw();
+  };
+  x.addEventListener("change",apply);
+  x.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();apply()}});
+ });
+ count.textContent=rows.filter(r=>r["Messers / Customer Name"]).length;
+ missing.textContent=rows.filter(r=>!r["Messers / Customer Name"]).length;
+ let n=rows.reduce((s,r)=>s+(parseFloat((r["Total Amount"]||"").replaceAll(",",""))||0),0);
+ sum.textContent="PKR "+n.toLocaleString();
+}
+function save(){localStorage.setItem("ivsample_received_whole_amount_v2",JSON.stringify({fields,rows}));alert("Changes saved in this browser.")}
+function addcol(){modal.style.display="flex"}
+function confirmcol(){let n=document.getElementById("new").value.trim();if(n&&!fields.includes(n)){fields.push(n);rows.forEach(r=>r[n]="");draw()}modal.style.display="none"}
+function excel(){
+ const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const widths=fields.map(f=>Math.max(58,Math.min(260,Math.round(Math.max(String(f).length,...rows.map(r=>String(r[f]??"").length))*7.2+22))));
+ const colsXml=widths.map(w=>`<Column ss:Width="${w}" ss:AutoFitWidth="1"/>`).join("");
+ const header=`<Row ss:AutoFitHeight="1">${fields.map(f=>`<Cell ss:StyleID="Header"><Data ss:Type="String">${esc(f)}</Data></Cell>`).join("")}</Row>`;
+ const body=rows.map(r=>`<Row ss:AutoFitHeight="1">${fields.map(f=>`<Cell ss:StyleID="Body"><Data ss:Type="String">${esc(r[f]??"")}</Data></Cell>`).join("")}</Row>`).join("");
+ const xml=`<?xml version="1.0" encoding="UTF-8"?>
+ <?mso-application progid="Excel.Sheet"?>
+ <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+ <Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center" ss:WrapText="1"/><Font ss:FontName="Calibri" ss:Size="11"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#C7D2DF"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#C7D2DF"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#C7D2DF"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#C7D2DF"/></Borders></Style>
+ <Style ss:ID="Header" ss:Parent="Default"><Interior ss:Color="#8CC63F" ss:Pattern="Solid"/><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#17365D"/><Alignment ss:Vertical="Center" ss:WrapText="1"/></Style>
+ <Style ss:ID="Body" ss:Parent="Default"><Alignment ss:Vertical="Center" ss:WrapText="1"/></Style>
+ </Styles>
+ <Worksheet ss:Name="Invoice Register"><Table ss:DefaultColumnWidth="90">${colsXml}${header}${body}</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><FreezePanes/><FrozenNoSplit/><SplitHorizontal>1</SplitHorizontal><TopRowBottomPane>1</TopRowBottomPane><ActivePane>2</ActivePane></WorksheetOptions></Worksheet>
+ </Workbook>`;
+ const blob=new Blob([xml],{type:"application/vnd.ms-excel"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="GreenBox_Invoice_Register.xls";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}function scan(fs){let n=[...fs].filter(f=>f.name.toLowerCase().endsWith(".pdf")).length;alert(n+" PDF file(s) selected. This visual sample does not yet extract PDF content or auto-match Job Nos.; that will be built into the next tested version.")}
+let s=localStorage.getItem("ivsample_received_whole_amount_v2");if(s){try{let x=JSON.parse(s);fields=x.fields;rows=x.rows}catch{}}draw();
+</script></body></html>
